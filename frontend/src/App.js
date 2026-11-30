@@ -37,7 +37,7 @@ function Pages({ preview }) {
     const entry = <Entry onLogin={login} initialSignup={location.pathname === '/signup'} />;
     const goals = error ? <p role="alert">{error} <button className="text" onClick={() => setRetry(n => n+1)}>Retry</button></p>
         : account ? <Goals account={account} update={async data => setAccount(await call('/savings',data))} /> : <p>Loading your goals…</p>;
-    return <><header><div className="bar"><NavLink className="brand" to={token ? '/goals' : '/login'}>SmartCents</NavLink>
+    return <><header><div className="bar"><NavLink className="brand" to={token ? '/goals' : '/login'} aria-label="SmartCents home"><img className="brand-mark" src="/navbar.png" alt="" /><img className="brand-name" src="/navtext.png" alt="Smart Cents" /></NavLink>
         {token && <nav aria-label="Main"><NavLink to="/goals">Goals</NavLink><NavLink to="/check-in">Money check-in</NavLink></nav>}
         {token && !preview && <button className="quiet" onClick={signOut}>Sign out</button>}</div></header>
         <main>{preview && <p className="preview">Design preview · Sample account</p>}<Routes>

@@ -1,16 +1,18 @@
 :root { color-scheme: light; font: 100%/1.5 "Helvetica Neue", Arial, sans-serif; color: #333333; background: #ffffff; --green: #0b562d; --accent: #218838; --rule: #d2d2d2; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-header { background: var(--green); color: white; }
+header { background: white; border-bottom: 1px solid var(--rule); }
 .bar { max-width: 65rem; margin: auto; padding: 0 2rem; min-height: 4.5rem; display:flex; align-items:center; gap: 3rem; }
 .brand, h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
-.brand { font-weight: 700; font-size: 1.65rem; color: white; text-decoration:none; letter-spacing: -.055em; }
+.brand { display:inline-flex; align-items:center; flex-shrink:0; }
+.brand-mark { width:2.65rem; height:auto; }
+.brand-name { width:10rem; height:auto; }
 nav { display:flex; align-items:stretch; gap: 1.6rem; align-self:stretch; }
-nav a { display:flex; align-items:center; text-decoration:none; color:white; border-bottom: 2px solid transparent; }
-nav a.active { color:white; font-weight:700; border-color:#00ff51; }
-header a:hover { color:#00ff51; }
-header :focus-visible { outline-color:#00ff51; outline-offset:-3px; }
-.bar > button { margin-left:auto; color:white; }
+nav a { display:flex; align-items:center; text-decoration:none; color:#333333; border-bottom: 2px solid transparent; }
+nav a.active { color:var(--green); font-weight:700; border-color:#65a147; }
+header a:hover { color:var(--green); text-decoration:underline; }
+header :focus-visible { outline-color:var(--green); outline-offset:-3px; }
+.bar > button { margin-left:auto; color:var(--green); }
 main { width: min(46rem, calc(100% - 3rem)); margin: 4rem auto 6rem; }
 h1 { font-size:clamp(2.45rem, 5vw, 3.8rem); line-height:1.08; letter-spacing:-.055em; margin:0 0 1.5rem; }
 h2 { font-size:1.65rem; line-height:1.2; margin:0; letter-spacing:-.035em; overflow-wrap:anywhere; }
