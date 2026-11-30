@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test('signed-out visitors can sign in or create an account', () => {
+    render(<App />);
+    expect(screen.getByRole('button', {name:'Sign in'})).toBeInTheDocument();
+    expect(screen.getByRole('button', {name:'Create an account'})).toBeInTheDocument();
 });
