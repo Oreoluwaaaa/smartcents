@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, HashRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import Entry from './components/Entry';
 import Goals from './components/Goals';
-import CheckIn from './components/CheckIn';
 import { request } from './api';
 
 function Pages({ preview }) {
@@ -21,7 +20,7 @@ function Pages({ preview }) {
         catch (e) { if (e.status === 401) signOut(); throw e; }
     }, [preview, token, signOut]);
     useEffect(() => {
-        if (!token || location.pathname === '/check-in') return;
+        if (!token) return;
         let active = true;
         function refresh() {
             call('/account').then(result => { if (active) { setAccount(result); setError(''); } })
@@ -38,14 +37,11 @@ function Pages({ preview }) {
     const goals = error ? <p role="alert">{error} <button className="text" onClick={() => setRetry(n => n+1)}>Retry</button></p>
         : account ? <Goals account={account} update={async data => setAccount(await call('/savings',data))} /> : <p>Loading your goals…</p>;
     return <><header><div className="bar"><NavLink className="brand" to={token ? '/goals' : '/login'} aria-label="SmartCents home"><img className="brand-mark" src="/navbar.png" alt="" /><img className="brand-name" src="/navtext.png" alt="Smart Cents" /></NavLink>
-        {token && <nav aria-label="Main"><NavLink to="/goals">Goals</NavLink><NavLink to="/check-in">Money check-in</NavLink></nav>}
         {token && !preview && <button className="quiet" onClick={signOut}>Sign out</button>}</div></header>
         <main>{preview && <p className="preview">Design preview · Sample account</p>}<Routes>
             <Route path="/login" element={token ? <Navigate to="/goals" replace /> : entry} />
             <Route path="/signup" element={token ? <Navigate to="/goals" replace /> : entry} />
             <Route path="/goals" element={token ? goals : <Navigate to="/login" replace />} />
-            <Route path="/check-in" element={token ? <CheckIn send={input => call('/invest',{input})} /> : <Navigate to="/login" replace />} />
-            <Route path="/invest" element={<Navigate to="/check-in" replace />} />
             <Route path="*" element={<Navigate to={token ? '/goals' : '/login'} replace />} />
         </Routes></main></>;
 }

@@ -1,6 +1,8 @@
 # SmartCents
 
-A savings journal for first-generation Black college students. Set a goal, add a contribution, and build a daily, weekly or monthly streak. Money Check-in offers a short AI-assisted response to a money concern.
+A savings journal for first-generation Black college students. Set a goal, add a contribution, and build a daily, weekly or monthly streak.
+
+SmartCents began as a Claflin University BE Smart Hackathon project. The original prototype included an AI money check-in.
 
 ## Run locally
 
@@ -8,7 +10,6 @@ Use Python 3.12, Node 22, and a MongoDB database. Set the following in an untrac
 
 - `MONGO_URI` — MongoDB connection string including the database name
 - `SECRET_KEY` — a new random signing key
-- `GOOGLE_API_KEY` and `GEMINI_MODEL` — credentials and an available Gemini model for Money Check-in
 
 From the repository root:
 

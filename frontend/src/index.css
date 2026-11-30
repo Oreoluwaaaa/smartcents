@@ -7,9 +7,6 @@ header { background: white; border-bottom: 1px solid var(--rule); }
 .brand { display:inline-flex; align-items:center; flex-shrink:0; }
 .brand-mark { width:2.65rem; height:auto; }
 .brand-name { width:10rem; height:auto; }
-nav { display:flex; align-items:stretch; gap: 1.6rem; align-self:stretch; }
-nav a { display:flex; align-items:center; text-decoration:none; color:#333333; border-bottom: 2px solid transparent; }
-nav a.active { color:var(--green); font-weight:700; border-color:#65a147; }
 header a:hover { color:var(--green); text-decoration:underline; }
 header :focus-visible { outline-color:var(--green); outline-offset:-3px; }
 .bar > button { margin-left:auto; color:var(--green); }
@@ -37,9 +34,8 @@ progress::-webkit-progress-bar { background:#f1f1f1; }progress::-webkit-progress
 .narrow { max-width:29rem; margin:auto; }.narrow h1 { margin-bottom:1rem; }.intro { margin:0 0 1.75rem; }
 form { display:grid; gap:1rem; }form button { justify-self:start; }
 label { display:grid; gap:.35rem; font-weight:550; }
-input,textarea,select { font:inherit; color:inherit; border:1px solid #767676; border-radius:3px; padding:.65rem .75rem; background:white; width:100%; }
-textarea { resize:vertical; }.response { margin-top:2rem; border-top:1px solid var(--rule); padding-top:1.5rem; }
+input,select { font:inherit; color:inherit; border:1px solid #767676; border-radius:3px; padding:.65rem .75rem; background:white; width:100%; }
 dialog { border:1px solid var(--rule); border-radius:5px; padding:1.7rem; width:min(25rem,90vw); color:inherit; background:#ffffff; }
 dialog::backdrop { background:#182d2580; }dialog h2 { margin-bottom:1rem; }dialog p { margin:0; }
 .actions { justify-content:flex-start; }[role=alert] { color:#893326; }.preview { font-size:.85rem; margin:0 0 .9rem; }
-@media (max-width:620px) { .bar { padding:.6rem 1.25rem 0; gap:0 1rem; flex-wrap:wrap; }.bar nav { order:3; width:100%; }nav a { padding:.65rem 0; }main { margin-top:2rem; }.title { gap:.5rem; }.streak { padding:.8rem; flex-wrap:wrap; }.streak button { margin-left:auto; }.goal-heading { align-items:baseline; } }
+@media (max-width:620px) { .bar { padding:.6rem 1.25rem 0; gap:0 1rem; flex-wrap:wrap; }main { margin-top:2rem; }.title { gap:.5rem; }.streak { padding:.8rem; flex-wrap:wrap; }.streak button { margin-left:auto; }.goal-heading { align-items:baseline; } }

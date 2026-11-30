@@ -5,7 +5,6 @@ from uuid import UUID
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import jwt
-import requests
 from bson import ObjectId
 from dotenv import load_dotenv
 from flask import Flask, abort, g, jsonify, request
@@ -172,28 +171,6 @@ def savings():
         if updated:
             return summary(updated, day)
     abort(409, "Your goals just changed. Please try again.")
-
-
-@app.post("/invest")
-@authenticated
-def check_in():
-    message = text(body(), "input", 2000)
-    key, model = os.getenv("GOOGLE_API_KEY"), os.getenv("GEMINI_MODEL")
-    if not key or not model:
-        abort(503, "Money Check-in is temporarily unavailable.")
-    try:
-        result = requests.post(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-            headers={"x-goog-api-key": key}, timeout=20,
-            json={"systemInstruction": {"parts": [{"text": "Help a college student reflect on a money concern. Respond in two or three empathetic sentences with one practical savings step. Avoid investment recommendations."}]},
-                  "contents": [{"parts": [{"text": message}]}]})
-        result.raise_for_status()
-        reply = "".join(part.get("text", "") for part in result.json()["candidates"][0]["content"]["parts"]).strip()
-        if not reply:
-            raise ValueError
-    except (requests.RequestException, KeyError, IndexError, ValueError):
-        abort(503, "Money Check-in could not respond. Please try again.")
-    return jsonify(advice=reply)
 
 
 @app.get("/health")
